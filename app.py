@@ -186,15 +186,12 @@ else:
                 predicted_class = np.argmax(  prediction)
 
                 result = class_names[predicted_class]
-                fruit_name = result.split("_")[1].title()
+            
                 status = result.split("_")[0].title()
 
-                st.success( f"""🏭 Inspection Completed
+                st.success( f"""🏭 Analysis Completed
 
-                    Product:
-                    {fruit_name}
-
-                    Decision:
+                    Freshness Status:
                     {status}
 
                     Technology:
@@ -212,22 +209,19 @@ else:
 
             st.info(
                 """
-                🏭 Quality Inspection Report
+                🏭 Quality Analysis Report
 
-                Product:
-                Waiting for image...
-
-                Inspection:
-                Automatic AI Analysis
-
+                Freshness Status:
+                {status}
+                
                 Technology:
                 Computer Vision
 
                 Model:
                 CNN Classifier
                 
-                Decision:
-                Waiting for prediction
+                Recommendation:
+                {"Suitable for consumption" if status=="Fresh" else "Avoid consumption"}
                 """
             )
     # fruit guide 
@@ -298,7 +292,7 @@ else:
             ↓
             🧠 CNN Deep Learning Model
             ↓
-            ✅ Freshness Prediction
+            ✅ Freshness Detection
 
             The system helps users identify
             whether fruits are fresh or rotten
